@@ -132,3 +132,34 @@ components:
    - component: CMSIS-Compiler:STDOUT:UART&CMSIS
    - component: CMSIS Driver:USART
 ```
+
+## Arm Toolchain for Embedded startup hooks {#usage_atfe_startup}
+
+When using the Arm Toolchain for Embedded (ATfE) with **LLVM libc**, the C
+runtime startup code (`libcrt0.a`) provides weak definitions of startup hooks
+such as `_platform_setup_exceptions()`, `_platform_setup_memory()`, and
+`_platform_setup_arch_extensions()`. The **CMSIS-Compiler:CORE** component
+provides weak, empty definitions of these hooks to preserve the device startup
+configuration.
+
+> **Note**
+>
+> The ATfE 23.1.0 default C library is picolibc, which does not require a
+> `_platform_setup_exceptions()` hook. Starting with ATfE 24.x, the default C
+> library will change to **LLVM libc**.
+
+Because both the CMSIS-Compiler and ATfE implementations are weak, the linker
+can select either definition depending on link order. For projects that use
+ATfE crt0 with **LLVM libc** and require deterministic control of the
+exception vector table, define a strong `_platform_setup_exceptions()`
+implementation in the application. It overrides both weak definitions
+regardless of link order:
+
+```c
+void _platform_setup_exceptions (void) {
+  /* Empty if the BSP or startup code already sets the correct VTOR. */
+}
+```
+
+If the device vector table is not installed already, write its base address to
+`SCB->VTOR` in this function.
