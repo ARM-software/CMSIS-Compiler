@@ -188,10 +188,16 @@ void __llvm_libc_exit(int status) {
 /**
   Set up the exceptions table and enable relevant interrupts.
 
-  This function overrides crt0's _platform_setup_exceptions which sets VTOR
-  to its own minimal 16-entry vector table, breaking device IRQ handlers.
-  Restoring VTOR to the full CMSIS vector table (256 entries) ensures device-
-  specific interrupt vectors are resolved correctly.
+  ATfE's C runtime startup code (crt0) provides a weak implementation of this
+  function that sets VTOR to its own minimal vector table. This weak, empty
+  implementation is intended to override that default and preserve the device
+  vector table configured by the CMSIS startup code.
+
+  As both implementations are weak, the linker selects one depending on the
+  link order. A project that requires deterministic VTOR setup should provide
+  a strong _platform_setup_exceptions implementation in the application. Its
+  body can be empty if the BSP already sets the correct VTOR; otherwise it
+  should install the device vector table.
 */
 __attribute__((weak))
 void _platform_setup_exceptions (void) {}
