@@ -548,6 +548,10 @@ h4 {
   color: #505050;
 }
 
+html.dark-mode h4 {
+  color: var(--page-foreground-color);
+}
+
 p {
   margin-block-start: 1em;
   margin-block-end: 0.5em;
@@ -1277,6 +1281,11 @@ dl.section dd {
 
 .mscgraph {
   text-align: center;
+}
+
+.mermaidgraph > .mermaid > svg {
+  display: block;
+  margin-inline: auto;
 }
 
 .caption {

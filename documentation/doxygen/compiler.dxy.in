@@ -1029,6 +1029,7 @@ WARN_LOGFILE           =
 INPUT                  = ./src/mainpage.md                 \
                          ./src/revision_history.md         \
                          ./src/revision_history.txt        \
+                         ./src/rt_core.md                  \
                          ./src/rt_io.md                    \
                          ./src/rt_os.md                    \
                          ./src/usage.md                    \

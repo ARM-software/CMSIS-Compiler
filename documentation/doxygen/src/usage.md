@@ -25,7 +25,7 @@ Alternatively, you can download the latest version from the
    [Manage software components](https://mdk-packs.github.io/vscode-cmsis-solution-docs/create_app.html#software-components)
    dialog.
 2. If you cannot see the **CMSIS-Compiler** component, select to display **All installed packs**.
-3. You must select the component **CMSIS-Compiler::CORE** and at least one additional **API**.
+3. You must select the component **CMSIS-Compiler:CORE** and at least one additional **API**.
 
 
 ![Manage software components](./images/component-selection.png)
