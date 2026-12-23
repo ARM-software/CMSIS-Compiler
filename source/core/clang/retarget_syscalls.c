@@ -185,34 +185,42 @@ void __llvm_libc_exit(int status) {
   for (;;) { ; }
 }
 
+#if !defined(CMSIS_Compiler_CORE_PLATFORM_SETUP_EXCEPTIONS_DISABLE)
 /**
   Set up the exceptions table and enable relevant interrupts.
 
-  This function overrides crt0's _platform_setup_exceptions which sets VTOR
+  Default implementation provided by the toolchain library (crt0) sets VTOR
   to its own minimal 16-entry vector table, breaking device IRQ handlers.
-  Restoring VTOR to the full CMSIS vector table (256 entries) ensures device-
-  specific interrupt vectors are resolved correctly.
+  This function overrides default implementation, to preserve settings
+  applied by vendor supplied device startup code (SystemInit).
 */
-__attribute__((weak))
 void _platform_setup_exceptions (void) {}
+#endif
 
+#if !defined(CMSIS_Compiler_CORE_PLATFORM_SETUP_MEMORY_DISABLE)
 /**
   Set up the Memory Management Unit and caches.
 
-  This function overrides crt0's _platform_setup_memory which may override settings
-  applied in vendor specific SystemInit.
+  Default implementation provided by the toolchain library (crt0) disables
+  an implemented MPU and may invalidate and enable detected caches.
+  This function overrides default implementation, to preserve settings
+  applied by vendor supplied device startup code (SystemInit).
 */
-__attribute__((weak))
 void _platform_setup_memory (void) {}
+#endif
 
+#if !defined(CMSIS_Compiler_CORE_PLATFORM_SETUP_ARCH_EXTENSIONS_DISABLE)
 /**
   Set up architecture extensions that require special initialization.
 
-  This function overrides crt0's _platform_setup_arch_extensions which may override
-  settings applied in vendor specific SystemInit.
+  Default implementation provided by the toolchain library (crt0) may override
+  FP/MVE/TrustZone settings, enable loop/branch information cache and
+  branch prediction.
+  This function overrides default implementation, to preserve settings
+  applied by vendor supplied device startup code (SystemInit).
 */
-__attribute__((weak))
 void _platform_setup_arch_extensions (void) {}
+#endif
 
 #elif defined(__PICOLIBC_VERSION__)
 
