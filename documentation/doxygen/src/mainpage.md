@@ -28,16 +28,17 @@ Using CMSIS-Compiler developers can retarget standard I/O streams and file opera
 
 ## Supported Toolchains {#toolchains}
 
-The CMSIS-Compiler component is available for the following toolchains:
+The CMSIS-Compiler components are available for the following toolchains:
 
-- [Arm Compiler for Embedded](https://developer.arm.com/Tools%20and%20Software/Arm%20Compiler%20for%20Embedded)
-- [Arm GNU Toolchain (GCC)](https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain)
-
-Support for IAR Compiler support will be added in a future revision of the CMSIS-Compiler.
+- [Arm Compiler for Embedded](https://support.arm.com/tools-and-software/arm-compiler-for-embedded)
+- [Arm GNU Toolchain (GCC)](https://developer.arm.com/tools-and-software/gnu-toolchain)
+- [Arm Toolchain for Embedded (Clang)](https://support.arm.com/tools-and-software/arm-toolchain-for-embedded)
+- [IAR Build Tools for Arm](https://www.iar.com/embedded-development-tools)
+- [Microchip MPLAB XC32](https://www.microchip.com/en-us/tools-resources/microcontroller-microprocessor-tools/mplab-xc-compilers/xc32)
 
 ## Access to CMSIS-Compiler {#compiler_access}
 
-CMSIS-View is actively maintained in [**CMSIS-Compiler GitHub repository**](https://github.com/ARM-software/CMSIS-Compiler) and is released as a standalone [**CMSIS-Compiler pack**](https://www.keil.arm.com/packs/cmsis-compiler-arm/versions/) in the [CMSIS-Pack format](https://open-cmsis-pack.github.io/Open-CMSIS-Pack-Spec/main/html/index.html).
+CMSIS-Compiler is actively maintained in [**CMSIS-Compiler GitHub repository**](https://github.com/ARM-software/CMSIS-Compiler) and is released as a standalone [**CMSIS-Compiler pack**](https://www.keil.arm.com/packs/cmsis-compiler-arm/versions/) in the [CMSIS-Pack format](https://open-cmsis-pack.github.io/Open-CMSIS-Pack-Spec/main/html/index.html).
 
 The table below explains the content of **ARM::CMSIS-Compiler** pack.
 
@@ -58,6 +59,7 @@ See [CMSIS Documentation](https://arm-software.github.io/CMSIS_6/) for an overvi
 This documentation contains the following sections:
 
 - \ref rev_hist : lists CMSIS-Compiler releases.
+- \ref rt_core describes the CORE component.
 - \ref rt_io : explains low-level I/O retargeting, list available components and describes available user code templates.
 - \ref rt_os : explains multithreading support retargeting, list available components and describes available user code templates.
 - \ref usage : instructs how to enable and use the CMSIS-Compiler software components.
