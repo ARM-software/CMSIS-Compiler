@@ -26,6 +26,51 @@
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
 <script type="text/javascript" src="darkmode_toggle.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = DarkModeToggle.darkModeEnabled ? 'dark' : 'default'
+mermaid.initialize({ startOnLoad: true, theme: theme });
+(function() {
+  const elementCode = '.mermaid';
+  const loadMermaid = function(theme) {
+    mermaid.initialize({theme})
+    mermaid.init({theme}, document.querySelectorAll(elementCode))
+  }
+  const saveOriginalData = function() {
+    return new Promise((resolve, reject) => {
+      try {
+        var els = document.querySelectorAll(elementCode), count = els.length;
+        els.forEach(element => {
+          element.setAttribute('data-original-code', element.innerHTML)
+          count--
+          if (count == 0) { resolve() }
+        });
+      } catch (error) { reject(error) }
+    })
+  }
+  const resetProcessed = function(){
+    return new Promise((resolve, reject) => {
+      try {
+        var els = document.querySelectorAll(elementCode), count = els.length;
+        els.forEach(element => {
+          if (element.getAttribute('data-original-code') != null) {
+              element.removeAttribute('data-processed')
+              element.innerHTML = element.getAttribute('data-original-code')
+          }
+          count--
+          if(count == 0) { resolve() }
+        });
+      } catch (error) { reject(error) }
+    })
+  }
+  saveOriginalData()
+  const original = DarkModeToggle.enableDarkMode.bind(DarkModeToggle);
+  DarkModeToggle.enableDarkMode = function(enable) {
+      original(enable);
+      resetProcessed().then(loadMermaid(enable ? 'dark' : 'default')).catch(console.error)
+  };
+})();
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="extra_stylesheet.css" rel="stylesheet" type="text/css"/>
 <link href="extra_navtree.css" rel="stylesheet" type="text/css"/>
@@ -121,17 +166,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('usage.html',''
 <p><b>Note</b></p>
 <p>The installation and usage instructions are assuming you are using a <a href="https://open-cmsis-pack.github.io/cmsis-toolbox/">CMSIS-Toolbox</a> based environment. </p>
 </blockquote>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
 Pack installation</h1>
 <p>Add the <b>ARM::CMSIS-Compiler</b> pack to your installation:</p>
 <div class="fragment"><div class="line">cpackget add ARM::CMSIS-Compiler</div>
 </div><!-- fragment --><p>Alternatively, you can download the latest version from the <a href="https://www.keil.arm.com/packs/cmsis-compiler-arm/versions/">CMSIS-Compiler</a> page.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Component selection</h1>
 <ol type="1">
 <li>In your IDE, open the <a href="https://mdk-packs.github.io/vscode-cmsis-solution-docs/create_app.html#software-components">Manage software components</a> dialog.</li>
 <li>If you cannot see the <b>CMSIS-Compiler</b> component, select to display <b>All installed packs</b>.</li>
-<li>You must select the component <b>CMSIS-Compiler::CORE</b> and at least one additional <b>API</b>.</li>
+<li>You must select the component <b>CMSIS-Compiler:CORE</b> and at least one additional <b>API</b>.</li>
 </ol>
 <div class="image">
 <img src="component-selection.png" alt=""/>

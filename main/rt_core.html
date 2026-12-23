@@ -1,0 +1,377 @@
+<!-- HTML header for Doxygen 1.18.0 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>CMSIS-Compiler Support: CORE Component</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<script id="doxygen-config" type="application/json">
+{
+  "serverBasedSearch": false,
+  "disableIndex": true,
+  "dynamicMenus": false,
+  "fullSidebar": false
+}
+</script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript" src="darkmode_toggle.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = DarkModeToggle.darkModeEnabled ? 'dark' : 'default'
+mermaid.initialize({ startOnLoad: true, theme: theme });
+(function() {
+  const elementCode = '.mermaid';
+  const loadMermaid = function(theme) {
+    mermaid.initialize({theme})
+    mermaid.init({theme}, document.querySelectorAll(elementCode))
+  }
+  const saveOriginalData = function() {
+    return new Promise((resolve, reject) => {
+      try {
+        var els = document.querySelectorAll(elementCode), count = els.length;
+        els.forEach(element => {
+          element.setAttribute('data-original-code', element.innerHTML)
+          count--
+          if (count == 0) { resolve() }
+        });
+      } catch (error) { reject(error) }
+    })
+  }
+  const resetProcessed = function(){
+    return new Promise((resolve, reject) => {
+      try {
+        var els = document.querySelectorAll(elementCode), count = els.length;
+        els.forEach(element => {
+          if (element.getAttribute('data-original-code') != null) {
+              element.removeAttribute('data-processed')
+              element.innerHTML = element.getAttribute('data-original-code')
+          }
+          count--
+          if(count == 0) { resolve() }
+        });
+      } catch (error) { reject(error) }
+    })
+  }
+  saveOriginalData()
+  const original = DarkModeToggle.enableDarkMode.bind(DarkModeToggle);
+  DarkModeToggle.enableDarkMode = function(enable) {
+      original(enable);
+      resetProcessed().then(loadMermaid(enable ? 'dark' : 'default')).catch(console.error)
+  };
+})();
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="extra_stylesheet.css" rel="stylesheet" type="text/css"/>
+<link href="extra_navtree.css" rel="stylesheet" type="text/css"/>
+<link href="extra_search.css" rel="stylesheet" type="text/css"/>
+<link href="extra_tabs.css" rel="stylesheet" type="text/css"/>
+<link href="version.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="component_tabs.js"></script>
+<script type="text/javascript" src="navtree_customization.js"></script>
+<script type="text/javascript" src="footer.js"></script>
+<script type="text/javascript" src="../version.js"></script>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by Doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><a href="https://www.keil.arm.com/cmsis" target="_blank"><img alt="Logo" src="logo-cmsis.png"/></a></td>
+  <td id="projectalign">
+   <div id="projectname">CMSIS-Compiler Support<span id="projectnumber"><script type="text/javascript">
+     writeHeader();
+     writeVersionDropdown("CMSIS-Compiler Support");
+    </script></span>
+   </div>
+   <div id="projectbrief">Standard C Library File, I/O and OS Retargeting</div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<div id="Compnav" class="tabs1">
+  <ul class="tablist">
+    <script type="text/javascript">writeComponentTabs();</script>
+  </ul>
+</div>
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('rt_core.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">CORE Component </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md_src_2rt__core"></a></p>
+<p><b>CMSIS-Compiler:CORE</b> connects the standard C library to the retargeting components selected by the application.</p>
+<p>Application code uses functions such as <span class="tt">printf()</span> and <span class="tt">getchar()</span>. When the C library needs to perform I/O, it calls the low-level entry points or stream callbacks provided by CORE. CORE forwards the operation to the selected CMSIS-Compiler interface for that stream. For example, output to <span class="tt">stdout</span> reaches the selected <b>STDOUT</b> component through <span class="tt"><a class="el" href="group__stdout__api.html#gaf4e93e2997af8f8f2e36c1ae51ed92c3" title="Put a character to the stdout.">stdout_putchar()</a></span>.</p>
+<h1 class="doxsection"><a class="anchor" id="rt_core_architecture"></a>
+Architecture</h1>
+<div class="mermaidgraph">
+<pre class="mermaid">
+flowchart TD
+    accTitle: CMSIS-Compiler CORE retargeting path
+    accDescr: Application I/O goes through the standard C library, CORE, and the selected retarget component to the target interface.
+    App[&quot;Application code&quot;] --&gt; Lib[&quot;Standard C library&quot;]
+    Lib --&gt;|Library-specific hooks or stream callbacks| Core[&quot;CMSIS-Compiler:CORE&quot;]
+    Core --&gt;|CMSIS-Compiler retarget interface| Retarget[&quot;Selected retarget component&quot;]
+    Retarget --&gt; Target[&quot;Target interface (for example, UART or RTT)&quot;]</pre>
+</div>
+<p>The pack selects the CORE implementation for the active toolchain. Component selection generates macros in <span class="tt">RTE_Components.h</span> that enable the corresponding retarget paths. For example, selecting a UART stream variant that uses CMSIS-Driver adds a shared USART adapter and its configuration headers to the build. The selected CMSIS-Driver USART implementation handles the hardware access.</p>
+<p>See <a class="el" href="usage.html" title="Use CMSIS-Compiler">Use CMSIS-Compiler</a> for component selection, <a class="el" href="rt_io.html" title="Low-Level I/O Retarget">Low-Level I/O Retarget</a> for stream and file retargeting, and <a class="el" href="rt_os.html" title="Multithreading Support Retarget">Multithreading Support Retarget</a> for multithreading support through the OS Interface.</p>
+<h1 class="doxsection"><a class="anchor" id="rt_core_toolchains"></a>
+Toolchains</h1>
+<p>The table lists the I/O components that each CORE implementation connects to its C library. Component selection in the pack tools can also depend on the target device. See <a class="el" href="rt_os.html#rt_os_components" title="OS Interface">OS Interface</a> for multithreading support.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Toolchain  </th><th class="markdownTableHeadNone">C library  </th><th class="markdownTableHeadNone">Supported I/O components  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="#rt_core_ac6" title="Arm Compiler for Embedded (AC6)">Arm Compiler for Embedded (AC6)</a>  </td><td class="markdownTableBodyNone">Standard Arm C library  </td><td class="markdownTableBodyNone">STDIN, STDOUT, STDERR, TTY, File Interface  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="#rt_core_ac6" title="Arm Compiler for Embedded (AC6)">Arm Compiler for Embedded (AC6)</a>  </td><td class="markdownTableBodyNone">MicroLib  </td><td class="markdownTableBodyNone">STDIN, STDOUT, STDERR  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="#rt_core_gcc" title="Arm GNU Toolchain (GCC)">Arm GNU Toolchain (GCC)</a>  </td><td class="markdownTableBodyNone">Newlib  </td><td class="markdownTableBodyNone">STDIN, STDOUT, STDERR, File Interface  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="#rt_core_clang" title="Arm Toolchain for Embedded (CLANG)">Arm Toolchain for Embedded (CLANG)</a>  </td><td class="markdownTableBodyNone">LLVM-libc  </td><td class="markdownTableBodyNone">STDIN, STDOUT, STDERR  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="#rt_core_clang" title="Arm Toolchain for Embedded (CLANG)">Arm Toolchain for Embedded (CLANG)</a>  </td><td class="markdownTableBodyNone">Picolibc  </td><td class="markdownTableBodyNone">STDIN, STDOUT, STDERR  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="#rt_core_iar" title="IAR (IAR)">IAR (IAR)</a>  </td><td class="markdownTableBodyNone">IAR C library  </td><td class="markdownTableBodyNone">STDIN, STDOUT, STDERR, File Interface  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="#rt_core_xc" title="Microchip MPLAB XC32 (XC)">Microchip MPLAB XC32 (XC)</a>  </td><td class="markdownTableBodyNone">musl  </td><td class="markdownTableBodyNone">STDIN, STDOUT, STDERR  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="rt_core_ac6"></a>
+Arm Compiler for Embedded (AC6)</h2>
+<p>CORE supports the standard Arm C library and MicroLib.</p>
+<ul>
+<li><b>Standard Arm C library</b> is the default linker selection, no special link options are required. Full support for <a class="el" href="rt_io.html" title="Low-Level I/O Retarget">Low-Level I/O Retarget</a> is available.</li>
+<li>To use <b>MicroLib</b>, compile with <span class="tt">-D__MICROLIB</span> and link with <a href="https://support.arm.com/documentation/101754/latest/armlink-Reference/armlink-Command-line-Options/--library-type-lib"><span class="tt">--library_type=microlib</span></a>. MicroLib only supports standard I/O streams, hence only <a class="el" href="rt_io.html#rt_io_components" title="Standard Stream Components">Standard Stream Components</a> are supported.</li>
+</ul>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
+Standard Arm C library</h3>
+<p>List of retargeted functions:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Function  </th><th class="markdownTableHeadNone">Retargeted Operation  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">_sys_open</span>  </td><td class="markdownTableBodyNone">Standard stream I/O, File Interface  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">_sys_close</span>  </td><td class="markdownTableBodyNone">Standard stream I/O, File Interface  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">_sys_read</span>  </td><td class="markdownTableBodyNone">Standard stream I/O, File Interface  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">_sys_write</span>  </td><td class="markdownTableBodyNone">Standard stream I/O, File Interface  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">_sys_istty</span>  </td><td class="markdownTableBodyNone">Check whether a stream is a terminal  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">_sys_seek</span>  </td><td class="markdownTableBodyNone">File Interface  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">_sys_flen</span>  </td><td class="markdownTableBodyNone">File Interface  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">_ttywrch</span>  </td><td class="markdownTableBodyNone">Standard stream I/O  </td></tr>
+</table>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+MicroLib</h3>
+<p>List of retargeted functions:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Function  </th><th class="markdownTableHeadNone">Retargeted Operation  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">fgetc</span>  </td><td class="markdownTableBodyNone">Standard stream I/O  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">fputc</span>  </td><td class="markdownTableBodyNone">Standard stream I/O  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">__backspace</span>  </td><td class="markdownTableBodyNone">Standard stream I/O  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">__aeabi_assert</span>  </td><td class="markdownTableBodyNone">Report an assertion failure to standard error  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">abort</span>  </td><td class="markdownTableBodyNone">Termination  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="rt_core_gcc"></a>
+Arm GNU Toolchain (GCC)</h2>
+<p>CORE routes Newlib syscalls for standard streams and file descriptors. Full support for <a class="el" href="rt_io.html" title="Low-Level I/O Retarget">Low-Level I/O Retarget</a> is available.</p>
+<p>CORE provides a weak <span class="tt">_sbrk_r()</span> implementation that grows the heap from the linker symbol <span class="tt">end</span>. To check heap growth against a limit, define <span class="tt">SBRK_HEAP_LIMIT_CHECK</span> to a nonzero value in the project compiler settings and provide <span class="tt">__HeapLimit</span> in the linker script.</p>
+<p>List of retargeted functions:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Function  </th><th class="markdownTableHeadNone">Retargeted Operation  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">_read</span>  </td><td class="markdownTableBodyNone">Standard stream I/O, File Interface  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">_write</span>  </td><td class="markdownTableBodyNone">Standard stream I/O, File Interface  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">_isatty</span>  </td><td class="markdownTableBodyNone">Check whether a stream is a terminal  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">_open</span>  </td><td class="markdownTableBodyNone">File Interface  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">_close</span>  </td><td class="markdownTableBodyNone">File Interface  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">_lseek</span>  </td><td class="markdownTableBodyNone">File Interface  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">_fstat</span>  </td><td class="markdownTableBodyNone">File Interface  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">_link</span>  </td><td class="markdownTableBodyNone">File Interface  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">_unlink</span>  </td><td class="markdownTableBodyNone">File Interface  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">_stat</span>  </td><td class="markdownTableBodyNone">Not supported, returns error  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">_sbrk_r</span>  </td><td class="markdownTableBodyNone">Heap growth  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">_exit</span>  </td><td class="markdownTableBodyNone">Termination  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="rt_core_clang"></a>
+Arm Toolchain for Embedded (CLANG)</h2>
+<p>CORE selects the implementation based on the C library headers. The LLVM libc path checks <span class="tt">__LLVM_LIBC__</span>, and the Picolibc path checks <span class="tt">__PICOLIBC_VERSION__</span>.</p>
+<h3 class="doxsection"><a class="anchor" id="rt_core_llvm_libc"></a>
+LLVM-libc</h3>
+<p>LLVM-libc currently only supports standard I/O streams, hence only <a class="el" href="rt_io.html#rt_io_components" title="Standard Stream Components">Standard Stream Components</a> are supported.</p>
+<p>List of retargeted functions:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Function  </th><th class="markdownTableHeadNone">Retargeted Operation  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">__llvm_libc_stdio_read</span>  </td><td class="markdownTableBodyNone">Standard stream I/O  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">__llvm_libc_stdio_write</span>  </td><td class="markdownTableBodyNone">Standard stream I/O  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">__llvm_libc_exit</span>  </td><td class="markdownTableBodyNone">Termination  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">_platform_setup_exceptions</span>  </td><td class="markdownTableBodyNone">Implementation override  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">_platform_setup_memory</span>  </td><td class="markdownTableBodyNone">Implementation override  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">_platform_setup_arch_extensions</span>  </td><td class="markdownTableBodyNone">Implementation override  </td></tr>
+</table>
+<p>For LLVM-libc, CORE provides empty platform setup hooks to preserve the exception, memory, and architecture extension configuration established by the device startup code and <span class="tt">SystemInit()</span>.</p>
+<p>To use a startup library hook or provide an application hook, add the corresponding define to the project compiler settings so it applies when compiling CORE component.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Hook  </th><th class="markdownTableHeadNone">Project define  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">_platform_setup_exceptions</span>  </td><td class="markdownTableBodyNone"><span class="tt">CMSIS_Compiler_CORE_PLATFORM_SETUP_EXCEPTIONS_DISABLE</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">_platform_setup_memory</span>  </td><td class="markdownTableBodyNone"><span class="tt">CMSIS_Compiler_CORE_PLATFORM_SETUP_MEMORY_DISABLE</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">_platform_setup_arch_extensions</span>  </td><td class="markdownTableBodyNone"><span class="tt">CMSIS_Compiler_CORE_PLATFORM_SETUP_ARCH_EXTENSIONS_DISABLE</span>  </td></tr>
+</table>
+<h3 class="doxsection"><a class="anchor" id="rt_core_picolibc"></a>
+Picolibc</h3>
+<p>For Picolibc, CORE supports standard I/O streams, hence <a class="el" href="rt_io.html#rt_io_components" title="Standard Stream Components">Standard Stream Components</a> are supported.</p>
+<p>List of retargeted functions:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Function  </th><th class="markdownTableHeadNone">Retargeted Operation  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">stdin_getc</span>  </td><td class="markdownTableBodyNone">Standard stream I/O  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">stdout_putc</span>  </td><td class="markdownTableBodyNone">Standard stream I/O  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">stderr_putc</span>  </td><td class="markdownTableBodyNone">Standard stream I/O  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">_exit</span>  </td><td class="markdownTableBodyNone">Termination  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="rt_core_iar"></a>
+IAR (IAR)</h2>
+<p>CORE uses the IAR C library's low-Level I/O interface (part of DLIB runtime environment) to retarget standard streams and file descriptors. Full support for <a class="el" href="rt_io.html" title="Low-Level I/O Retarget">Low-Level I/O Retarget</a> is available.</p>
+<p>List of retargeted functions:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Function  </th><th class="markdownTableHeadNone">Retargeted Operation  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">__read</span>  </td><td class="markdownTableBodyNone">Standard stream I/O, File Interface  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">__write</span>  </td><td class="markdownTableBodyNone">Standard stream I/O, File Interface  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">__open</span>  </td><td class="markdownTableBodyNone">File Interface  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">__close</span>  </td><td class="markdownTableBodyNone">File Interface  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">__lseek</span>  </td><td class="markdownTableBodyNone">File Interface  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="rt_core_xc"></a>
+Microchip MPLAB XC32 (XC)</h2>
+<p>XC32 reuses the GCC CORE source.</p>
+<p>When <span class="tt">__XC32</span> is defined, CORE exposes the POSIX stream entry points used by <span class="tt">musl</span>. XC32 provides its own <span class="tt">_sbrk()</span> for heap growth.</p>
+<p>List of retargeted functions:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Function  </th><th class="markdownTableHeadNone">Retargeted Operation  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">read</span>  </td><td class="markdownTableBodyNone">Standard stream I/O  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">write</span>  </td><td class="markdownTableBodyNone">Standard stream I/O  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">_exit</span>  </td><td class="markdownTableBodyNone">Termination  </td></tr>
+</table>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- HTML footer for Doxygen 1.18.0 -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer"><script type="text/javascript">writeFooter();</script></li>
+  </ul>
+</div>
+</body>
+</html>

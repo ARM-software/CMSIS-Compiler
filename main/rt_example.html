@@ -26,6 +26,51 @@
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
 <script type="text/javascript" src="darkmode_toggle.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = DarkModeToggle.darkModeEnabled ? 'dark' : 'default'
+mermaid.initialize({ startOnLoad: true, theme: theme });
+(function() {
+  const elementCode = '.mermaid';
+  const loadMermaid = function(theme) {
+    mermaid.initialize({theme})
+    mermaid.init({theme}, document.querySelectorAll(elementCode))
+  }
+  const saveOriginalData = function() {
+    return new Promise((resolve, reject) => {
+      try {
+        var els = document.querySelectorAll(elementCode), count = els.length;
+        els.forEach(element => {
+          element.setAttribute('data-original-code', element.innerHTML)
+          count--
+          if (count == 0) { resolve() }
+        });
+      } catch (error) { reject(error) }
+    })
+  }
+  const resetProcessed = function(){
+    return new Promise((resolve, reject) => {
+      try {
+        var els = document.querySelectorAll(elementCode), count = els.length;
+        els.forEach(element => {
+          if (element.getAttribute('data-original-code') != null) {
+              element.removeAttribute('data-processed')
+              element.innerHTML = element.getAttribute('data-original-code')
+          }
+          count--
+          if(count == 0) { resolve() }
+        });
+      } catch (error) { reject(error) }
+    })
+  }
+  saveOriginalData()
+  const original = DarkModeToggle.enableDarkMode.bind(DarkModeToggle);
+  DarkModeToggle.enableDarkMode = function(enable) {
+      original(enable);
+      resetProcessed().then(loadMermaid(enable ? 'dark' : 'default')).catch(console.error)
+  };
+})();
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="extra_stylesheet.css" rel="stylesheet" type="text/css"/>
 <link href="extra_navtree.css" rel="stylesheet" type="text/css"/>
@@ -117,9 +162,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('rt_example.htm
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_src_2rt__example"></a></p>
 <p>This project prints "Hello World" and a counter value via the UART output. It is configured for Arm Virtual Hardware, but other target hardware that provides a CMSIS Driver:USART can be easily added.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Prerequisites</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Tools</h2>
 <ul>
 <li><a href="https://github.com/Open-CMSIS-Pack/devtools/releases">CMSIS-Toolbox 2.10.0</a> or higher</li>
@@ -129,19 +174,19 @@ Tools</h2>
 <li><a href="https://www.iar.com/embedded-development-tools">IAR Build Tools for Arm</a></li>
 <li><a href="https://developer.arm.com/Tools%20and%20Software/Arm%20Virtual%20Hardware">Arm Virtual Hardware</a> for local execution</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Packs</h2>
 <ul>
 <li>Required packs are listed in the file <span class="tt">retarget.csolution.yml</span></li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Project Structure</h1>
 <p>The project is generated using the <a href="https://open-cmsis-pack.github.io/cmsis-toolbox/">CMSIS-Toolbox</a> and is defined in <a href="https://open-cmsis-pack.github.io/cmsis-toolbox/YML-Input-Format/"><span class="tt">csolution</span></a> format:</p>
 <ul>
 <li><span class="tt">retarget.csolution.yml</span> lists the required packs and defines the hardware target and build-types (along with the compiler).</li>
 <li><span class="tt">retarget.cproject.yml</span> defines the source files and the software components.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 Build project in VS Code</h1>
 <p><a href="https://marketplace.visualstudio.com/items?itemName=Arm.keil-studio-pack">Arm Keil Studio Pack Extensions</a> for VS Code include all required tools and interfaces to build the <span class="tt">csolution</span> projects.</p>
 <blockquote class="doxtable">
@@ -152,7 +197,7 @@ Build project in VS Code</h1>
 <p>When the project is opened in VS Code with Arm Keil Studio Extensions installed one must first ensure that the build tools are configured. The <span class="tt">Arm Tools Environment Manager</span> should handle this automatically and create <span class="tt">vcpkg-configuration.json</span> with all the necessary tools listed. Right-click anywhere in the workspace and select "Configure Arm Tools Environment" to modify tools configuration. See <a href="https://marketplace.visualstudio.com/items?itemName=Arm.environment-manager">Arm Tools Environment Manager Overview</a> for available functionality.</p>
 <p>To build a project using Keil Studio extensions open <a href="https://mdk-packs.github.io/vscode-cmsis-solution-docs/userinterface.html">CMSIS view</a>, open "Manage Solution Settings" view and verify that "Active Target", "Active Projects" and "Build Type" are selected. Since there is only one option in each category they should all be automatically selected.</p>
 <p>You can execute the build by <a href="https://mdk-packs.github.io/vscode-cmsis-solution-docs/userinterface.html#3-actions-available-through-the-cmsis-view">selecting "Build"</a> from the CMSIS view.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 Build Project from the Command Line</h1>
 <p><a href="https://open-cmsis-pack.github.io/cmsis-toolbox/">CMSIS-Toolbox</a> provides <a href="https://open-cmsis-pack.github.io/cmsis-toolbox/build-tools/">cbuild</a> command-line tool that builds <span class="tt">csolution</span> projects.</p>
 <p>The <span class="tt">retarget.csolution.yml</span> solution files defines <span class="tt">Debug</span> build-type and <span class="tt">VHT_CM3</span> target-type. To build this configuration using Arm Compiler 6 toolchain execute the following command:</p>
@@ -164,7 +209,7 @@ Build Project from the Command Line</h1>
 </ul>
 </blockquote>
 <p>By default the project does not specify the toolchain and one can build the project by specifying the AC6, GCC, CLANG or IAR toolchain.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 Execute Project</h1>
 <p>The project is configured for execution on Arm Virtual Hardware which removes the requirement for a physical hardware board.</p>
 <p>To execute application image on Arm Virtual Hardware use below command:</p>

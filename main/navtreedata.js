@@ -27,6 +27,22 @@ var NAVTREE =
   [ "CMSIS-Compiler Support", "index.html", [
     [ "Overview", "index.html", "index" ],
     [ "Revision History", "rev_hist.html", null ],
+    [ "CORE Component", "rt_core.html", [
+      [ "Architecture", "rt_core.html#rt_core_architecture", null ],
+      [ "Toolchains", "rt_core.html#rt_core_toolchains", [
+        [ "Arm Compiler for Embedded (AC6)", "rt_core.html#rt_core_ac6", [
+          [ "Standard Arm C library", "rt_core.html#autotoc_md0", null ],
+          [ "MicroLib", "rt_core.html#autotoc_md1", null ]
+        ] ],
+        [ "Arm GNU Toolchain (GCC)", "rt_core.html#rt_core_gcc", null ],
+        [ "Arm Toolchain for Embedded (CLANG)", "rt_core.html#rt_core_clang", [
+          [ "LLVM-libc", "rt_core.html#rt_core_llvm_libc", null ],
+          [ "Picolibc", "rt_core.html#rt_core_picolibc", null ]
+        ] ],
+        [ "IAR (IAR)", "rt_core.html#rt_core_iar", null ],
+        [ "Microchip MPLAB XC32 (XC)", "rt_core.html#rt_core_xc", null ]
+      ] ]
+    ] ],
     [ "Low-Level I/O Retarget", "rt_io.html", [
       [ "Standard Stream Components", "rt_io.html#rt_io_components", [
         [ "Standard Stream Subcomponents", "rt_io.html#rt_io_subcomponents", [
@@ -40,8 +56,8 @@ var NAVTREE =
       [ "OS Interface", "rt_os.html#rt_os_components", null ]
     ] ],
     [ "Use CMSIS-Compiler", "usage.html", [
-      [ "Pack installation", "usage.html#autotoc_md0", null ],
-      [ "Component selection", "usage.html#autotoc_md1", null ],
+      [ "Pack installation", "usage.html#autotoc_md2", null ],
+      [ "Component selection", "usage.html#autotoc_md3", null ],
       [ "Resolve Dependencies", "usage.html#usage_resolve_dependencies", [
         [ "Using Event Recorder", "usage.html#usage_evr", null ],
         [ "Using RTT", "usage.html#usage_rtt", null ],
@@ -49,14 +65,14 @@ var NAVTREE =
       ] ]
     ] ],
     [ "I/O Retarget example project", "rt_example.html", [
-      [ "Prerequisites", "rt_example.html#autotoc_md2", [
-        [ "Tools", "rt_example.html#autotoc_md3", null ],
-        [ "Packs", "rt_example.html#autotoc_md4", null ]
+      [ "Prerequisites", "rt_example.html#autotoc_md4", [
+        [ "Tools", "rt_example.html#autotoc_md5", null ],
+        [ "Packs", "rt_example.html#autotoc_md6", null ]
       ] ],
-      [ "Project Structure", "rt_example.html#autotoc_md5", null ],
-      [ "Build project in VS Code", "rt_example.html#autotoc_md6", null ],
-      [ "Build Project from the Command Line", "rt_example.html#autotoc_md7", null ],
-      [ "Execute Project", "rt_example.html#autotoc_md8", null ]
+      [ "Project Structure", "rt_example.html#autotoc_md7", null ],
+      [ "Build project in VS Code", "rt_example.html#autotoc_md8", null ],
+      [ "Build Project from the Command Line", "rt_example.html#autotoc_md9", null ],
+      [ "Execute Project", "rt_example.html#autotoc_md10", null ]
     ] ],
     [ "Templates", "rt_templates.html", "rt_templates" ],
     [ "API Reference", "topics.html", "topics" ]

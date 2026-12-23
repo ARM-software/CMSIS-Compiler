@@ -26,6 +26,51 @@
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
 <script type="text/javascript" src="darkmode_toggle.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = DarkModeToggle.darkModeEnabled ? 'dark' : 'default'
+mermaid.initialize({ startOnLoad: true, theme: theme });
+(function() {
+  const elementCode = '.mermaid';
+  const loadMermaid = function(theme) {
+    mermaid.initialize({theme})
+    mermaid.init({theme}, document.querySelectorAll(elementCode))
+  }
+  const saveOriginalData = function() {
+    return new Promise((resolve, reject) => {
+      try {
+        var els = document.querySelectorAll(elementCode), count = els.length;
+        els.forEach(element => {
+          element.setAttribute('data-original-code', element.innerHTML)
+          count--
+          if (count == 0) { resolve() }
+        });
+      } catch (error) { reject(error) }
+    })
+  }
+  const resetProcessed = function(){
+    return new Promise((resolve, reject) => {
+      try {
+        var els = document.querySelectorAll(elementCode), count = els.length;
+        els.forEach(element => {
+          if (element.getAttribute('data-original-code') != null) {
+              element.removeAttribute('data-processed')
+              element.innerHTML = element.getAttribute('data-original-code')
+          }
+          count--
+          if(count == 0) { resolve() }
+        });
+      } catch (error) { reject(error) }
+    })
+  }
+  saveOriginalData()
+  const original = DarkModeToggle.enableDarkMode.bind(DarkModeToggle);
+  DarkModeToggle.enableDarkMode = function(enable) {
+      original(enable);
+      resetProcessed().then(loadMermaid(enable ? 'dark' : 'default')).catch(console.error)
+  };
+})();
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="extra_stylesheet.css" rel="stylesheet" type="text/css"/>
 <link href="extra_navtree.css" rel="stylesheet" type="text/css"/>
@@ -118,17 +163,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('pages.html',''
 <div class="textblock">Here is a list of all related documentation pages:</div><div class="directory">
 <table class="directory">
 <tr id="row_0_" class="even"><td class="entry"><span class="spacer">&#160;</span><a class="el" href="rev_hist.html" target="_self">Revision History</a></td><td class="desc"></td></tr>
-<tr id="row_1_" class="odd"><td class="entry"><span class="spacer">&#160;</span><a class="el" href="rt_io.html" target="_self">Low-Level I/O Retarget</a></td><td class="desc"></td></tr>
-<tr id="row_2_" class="even"><td class="entry"><span class="spacer">&#160;</span><a class="el" href="rt_os.html" target="_self">Multithreading Support Retarget</a></td><td class="desc"></td></tr>
-<tr id="row_3_" class="odd"><td class="entry"><span class="spacer">&#160;</span><a class="el" href="usage.html" target="_self">Use CMSIS-Compiler</a></td><td class="desc"></td></tr>
-<tr id="row_4_" class="even"><td class="entry"><span class="spacer">&#160;</span><a class="el" href="rt_example.html" target="_self">I/O Retarget example project</a></td><td class="desc"></td></tr>
-<tr id="row_5_" class="odd"><td class="entry"><span class="spacer">&#160;</span><a class="el" href="rt_templates.html" target="_self">Templates</a></td><td class="desc"></td></tr>
-<tr id="row_5_0_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><a class="el" href="rt_template_file_interface.html" target="_self">File Interface</a></td><td class="desc"></td></tr>
-<tr id="row_5_1_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><a class="el" href="rt_template_os_interface.html" target="_self">OS Interface</a></td><td class="desc"></td></tr>
-<tr id="row_5_2_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><a class="el" href="rt_template_stderr.html" target="_self">STDERR</a></td><td class="desc"></td></tr>
-<tr id="row_5_3_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><a class="el" href="rt_template_stdin.html" target="_self">STDIN</a></td><td class="desc"></td></tr>
-<tr id="row_5_4_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><a class="el" href="rt_template_stdout.html" target="_self">STDOUT</a></td><td class="desc"></td></tr>
-<tr id="row_5_5_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><a class="el" href="rt_template_tty.html" target="_self">TTY</a></td><td class="desc"></td></tr>
+<tr id="row_1_" class="odd"><td class="entry"><span class="spacer">&#160;</span><a class="el" href="rt_core.html" target="_self">CORE Component</a></td><td class="desc"></td></tr>
+<tr id="row_2_" class="even"><td class="entry"><span class="spacer">&#160;</span><a class="el" href="rt_io.html" target="_self">Low-Level I/O Retarget</a></td><td class="desc"></td></tr>
+<tr id="row_3_" class="odd"><td class="entry"><span class="spacer">&#160;</span><a class="el" href="rt_os.html" target="_self">Multithreading Support Retarget</a></td><td class="desc"></td></tr>
+<tr id="row_4_" class="even"><td class="entry"><span class="spacer">&#160;</span><a class="el" href="usage.html" target="_self">Use CMSIS-Compiler</a></td><td class="desc"></td></tr>
+<tr id="row_5_" class="odd"><td class="entry"><span class="spacer">&#160;</span><a class="el" href="rt_example.html" target="_self">I/O Retarget example project</a></td><td class="desc"></td></tr>
+<tr id="row_6_" class="even"><td class="entry"><span class="spacer">&#160;</span><a class="el" href="rt_templates.html" target="_self">Templates</a></td><td class="desc"></td></tr>
+<tr id="row_6_0_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><a class="el" href="rt_template_file_interface.html" target="_self">File Interface</a></td><td class="desc"></td></tr>
+<tr id="row_6_1_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><a class="el" href="rt_template_os_interface.html" target="_self">OS Interface</a></td><td class="desc"></td></tr>
+<tr id="row_6_2_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><a class="el" href="rt_template_stderr.html" target="_self">STDERR</a></td><td class="desc"></td></tr>
+<tr id="row_6_3_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><a class="el" href="rt_template_stdin.html" target="_self">STDIN</a></td><td class="desc"></td></tr>
+<tr id="row_6_4_" class="odd"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><a class="el" href="rt_template_stdout.html" target="_self">STDOUT</a></td><td class="desc"></td></tr>
+<tr id="row_6_5_" class="even"><td class="entry"><span class="spacer">&#160;</span><span class="spacer">&#160;</span><a class="el" href="rt_template_tty.html" target="_self">TTY</a></td><td class="desc"></td></tr>
 </table>
 </div><!-- directory -->
 </div><!-- contents -->

@@ -26,6 +26,51 @@
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
 <script type="text/javascript" src="darkmode_toggle.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = DarkModeToggle.darkModeEnabled ? 'dark' : 'default'
+mermaid.initialize({ startOnLoad: true, theme: theme });
+(function() {
+  const elementCode = '.mermaid';
+  const loadMermaid = function(theme) {
+    mermaid.initialize({theme})
+    mermaid.init({theme}, document.querySelectorAll(elementCode))
+  }
+  const saveOriginalData = function() {
+    return new Promise((resolve, reject) => {
+      try {
+        var els = document.querySelectorAll(elementCode), count = els.length;
+        els.forEach(element => {
+          element.setAttribute('data-original-code', element.innerHTML)
+          count--
+          if (count == 0) { resolve() }
+        });
+      } catch (error) { reject(error) }
+    })
+  }
+  const resetProcessed = function(){
+    return new Promise((resolve, reject) => {
+      try {
+        var els = document.querySelectorAll(elementCode), count = els.length;
+        els.forEach(element => {
+          if (element.getAttribute('data-original-code') != null) {
+              element.removeAttribute('data-processed')
+              element.innerHTML = element.getAttribute('data-original-code')
+          }
+          count--
+          if(count == 0) { resolve() }
+        });
+      } catch (error) { reject(error) }
+    })
+  }
+  saveOriginalData()
+  const original = DarkModeToggle.enableDarkMode.bind(DarkModeToggle);
+  DarkModeToggle.enableDarkMode = function(enable) {
+      original(enable);
+      resetProcessed().then(loadMermaid(enable ? 'dark' : 'default')).catch(console.error)
+  };
+})();
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="extra_stylesheet.css" rel="stylesheet" type="text/css"/>
 <link href="extra_navtree.css" rel="stylesheet" type="text/css"/>
@@ -142,15 +187,17 @@ Software Structure Overview</div></div>
 </blockquote>
 <h1 class="doxsection"><a class="anchor" id="toolchains"></a>
 Supported Toolchains</h1>
-<p>The CMSIS-Compiler component is available for the following toolchains:</p>
+<p>The CMSIS-Compiler components are available for the following toolchains:</p>
 <ul>
-<li><a href="https://developer.arm.com/Tools%20and%20Software/Arm%20Compiler%20for%20Embedded">Arm Compiler for Embedded</a></li>
-<li><a href="https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain">Arm GNU Toolchain (GCC)</a></li>
+<li><a href="https://support.arm.com/tools-and-software/arm-compiler-for-embedded">Arm Compiler for Embedded</a></li>
+<li><a href="https://developer.arm.com/tools-and-software/gnu-toolchain">Arm GNU Toolchain (GCC)</a></li>
+<li><a href="https://support.arm.com/tools-and-software/arm-toolchain-for-embedded">Arm Toolchain for Embedded (Clang)</a></li>
+<li><a href="https://www.iar.com/embedded-development-tools">IAR Build Tools for Arm</a></li>
+<li><a href="https://www.microchip.com/en-us/tools-resources/microcontroller-microprocessor-tools/mplab-xc-compilers/xc32">Microchip MPLAB XC32</a></li>
 </ul>
-<p>Support for IAR Compiler support will be added in a future revision of the CMSIS-Compiler.</p>
 <h1 class="doxsection"><a class="anchor" id="compiler_access"></a>
 Access to CMSIS-Compiler</h1>
-<p>CMSIS-View is actively maintained in <a href="https://github.com/ARM-software/CMSIS-Compiler"><b>CMSIS-Compiler GitHub repository</b></a> and is released as a standalone <a href="https://www.keil.arm.com/packs/cmsis-compiler-arm/versions/"><b>CMSIS-Compiler pack</b></a> in the <a href="https://open-cmsis-pack.github.io/Open-CMSIS-Pack-Spec/main/html/index.html">CMSIS-Pack format</a>.</p>
+<p>CMSIS-Compiler is actively maintained in <a href="https://github.com/ARM-software/CMSIS-Compiler"><b>CMSIS-Compiler GitHub repository</b></a> and is released as a standalone <a href="https://www.keil.arm.com/packs/cmsis-compiler-arm/versions/"><b>CMSIS-Compiler pack</b></a> in the <a href="https://open-cmsis-pack.github.io/Open-CMSIS-Pack-Spec/main/html/index.html">CMSIS-Pack format</a>.</p>
 <p>The table below explains the content of <b>ARM::CMSIS-Compiler</b> pack.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -176,6 +223,7 @@ Documentation Structure</h1>
 <p>This documentation contains the following sections:</p>
 <ul>
 <li><a class="el" href="rev_hist.html" title="Revision History">Revision History</a> : lists CMSIS-Compiler releases.</li>
+<li><a class="el" href="rt_core.html" title="CORE Component">CORE Component</a> describes the CORE component.</li>
 <li><a class="el" href="rt_io.html" title="Low-Level I/O Retarget">Low-Level I/O Retarget</a> : explains low-level I/O retargeting, list available components and describes available user code templates.</li>
 <li><a class="el" href="rt_os.html" title="Multithreading Support Retarget">Multithreading Support Retarget</a> : explains multithreading support retargeting, list available components and describes available user code templates.</li>
 <li><a class="el" href="usage.html" title="Use CMSIS-Compiler">Use CMSIS-Compiler</a> : instructs how to enable and use the CMSIS-Compiler software components.</li>
