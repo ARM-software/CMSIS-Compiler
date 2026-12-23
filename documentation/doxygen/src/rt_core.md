@@ -101,7 +101,7 @@ List of retargeted functions:
 | `_fstat`  | File Interface                       |
 | `_link`   | File Interface                       |
 | `_unlink` | File Interface                       |
-| `_stat`   | File Interface                       |
+| `_stat`   | Not supported, returns error         |
 | `_sbrk_r` | Heap growth                          |
 | `_exit`   | Termination                          |
 
